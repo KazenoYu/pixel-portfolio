@@ -13,5 +13,8 @@
     "@upstash/redis": "^1.38.0",
     "better-sqlite3": "^12.9.0",
     "nuxt": "^4.4.4"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
   }
 }
