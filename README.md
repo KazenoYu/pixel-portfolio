@@ -1,75 +1,31 @@
-# Nuxt Content Starter
+# Quiet Notes — pixel-portfolio
 
-Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
+一座給技術筆記的小森林。像素風的個人筆記網站兼作品集：筆記會慢慢累積，村莊也會慢慢長出來。
 
-## Setup
+- **Stack**: Nuxt 4 + @nuxt/content 3（Markdown 筆記）+ Upstash Redis（訪客/閱讀計數）
+- **場景渲染**: `app/components/SproutScene.vue` — canvas tilemap，16px tile、整數倍縮放、`image-rendering: pixelated`
 
-Make sure to install dependencies:
+## 場景（before → after）
+
+手刻 SVG rect 場景，換成 Sprout Lands sprite tilemap：
+
+| Before（SVG rects） | After（sprite tilemap） |
+| --- | --- |
+| ![before](docs/scene-before.png) | ![after](docs/scene-after.png) |
+
+<img src="docs/scene-mobile.png" width="280" alt="mobile layout">
+
+## Development
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
+npm run dev      # http://localhost:3000
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+## Credits
 
-```bash
-# npm
-npm run preview
+Assets -From : [Sprout Lands](https://cupnooble.itch.io/sprout-lands-asset-pack) -By : Cup Nooble
+（非商用授權，詳見 [public/sprites/sprout/LICENSE.txt](public/sprites/sprout/LICENSE.txt)）
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Pixel icons: [pixelarticons](https://pixelarticons.com/)

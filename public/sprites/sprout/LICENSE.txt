@@ -1,0 +1,14 @@
+Sprout Lands - Asset Pack (Basic pack)
+Assets -From : Sprout Lands -By : Cup Nooble
+https://cupnooble.itch.io/sprout-lands-asset-pack
+
+This directory contains a subset of the Sprout Lands Basic pack sprites,
+used under the pack's license terms (summarized from the pack's read_me.txt):
+
+- Non-commercial use only (Basic pack). NFT / AI-training use is not allowed.
+- Assets may be modified.
+- The asset pack itself may not be redistributed or resold, even if modified.
+- Open source projects using the assets are allowed, and must include a note
+  that some or all assets are made by Cup Nooble together with the licensing
+  terms — which is the purpose of this file.
+- Credit is required: (Cup Nooble)

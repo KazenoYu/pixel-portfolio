@@ -170,66 +170,7 @@ useHead({
       </section>
 
       <div class="scene" :class="{ entering }">
-        <svg viewBox="0 0 320 100" shape-rendering="crispEdges" preserveAspectRatio="none" class="bg-svg">
-          <g class="cloud cloud-a" fill="#f8f3e6">
-            <rect x="40" y="10" width="22" height="3"/><rect x="38" y="13" width="26" height="3"/><rect x="44" y="16" width="20" height="3"/>
-          </g>
-          <g class="cloud cloud-b" fill="#f8f3e6">
-            <rect x="200" y="6" width="30" height="3"/><rect x="196" y="9" width="38" height="3"/><rect x="200" y="12" width="32" height="3"/>
-          </g>
-          <g class="cloud cloud-c" fill="#f8f3e6">
-            <rect x="120" y="20" width="20" height="2"/><rect x="118" y="22" width="24" height="2"/>
-          </g>
-          <g fill="#a4c2a5">
-            <rect x="0" y="55" width="40" height="20"/><rect x="35" y="50" width="50" height="25"/><rect x="80" y="58" width="40" height="17"/>
-            <rect x="200" y="52" width="60" height="23"/><rect x="255" y="56" width="65" height="19"/>
-          </g>
-          <g fill="#6e9075">
-            <rect x="10" y="50" width="6" height="20"/>
-            <rect x="22" y="48" width="6" height="22"/>
-            <rect x="36" y="52" width="6" height="18"/>
-            <rect x="50" y="48" width="6" height="22"/>
-            <rect x="240" y="50" width="6" height="20"/>
-            <rect x="254" y="46" width="6" height="24"/>
-            <rect x="268" y="50" width="6" height="20"/>
-            <rect x="282" y="48" width="6" height="22"/>
-            <rect x="296" y="52" width="6" height="18"/>
-          </g>
-          <g class="canopy canopy-left" fill="#6e9075">
-            <rect x="6" y="52" width="14" height="6"/><rect x="8" y="58" width="10" height="6"/>
-            <rect x="18" y="50" width="14" height="6"/><rect x="20" y="56" width="10" height="6"/>
-            <rect x="32" y="54" width="14" height="6"/>
-            <rect x="46" y="50" width="14" height="6"/><rect x="48" y="56" width="10" height="6"/>
-          </g>
-          <g class="canopy canopy-right" fill="#6e9075">
-            <rect x="236" y="52" width="14" height="6"/><rect x="238" y="58" width="10" height="6"/>
-            <rect x="250" y="48" width="14" height="6"/><rect x="252" y="54" width="10" height="6"/>
-            <rect x="264" y="52" width="14" height="6"/>
-            <rect x="278" y="50" width="14" height="6"/>
-            <rect x="292" y="54" width="14" height="6"/>
-          </g>
-          <rect x="0" y="70" width="320" height="2" fill="#4a6f5d"/>
-          <rect x="0" y="72" width="320" height="28" fill="#97b6ad"/>
-          <g class="ripples ripples-a" fill="#a8c2bb" opacity=".7">
-            <rect x="20" y="78" width="8" height="1"/><rect x="50" y="82" width="6" height="1"/><rect x="90" y="80" width="10" height="1"/>
-            <rect x="170" y="82" width="6" height="1"/><rect x="260" y="80" width="8" height="1"/>
-          </g>
-          <g class="ripples ripples-b" fill="#a8c2bb" opacity=".5">
-            <rect x="130" y="86" width="8" height="1"/><rect x="210" y="88" width="10" height="1"/>
-            <rect x="35" y="90" width="6" height="1"/><rect x="290" y="84" width="6" height="1"/>
-          </g>
-          <g fill="#7a5c3e">
-            <rect x="100" y="68" width="40" height="3"/><rect x="105" y="71" width="2" height="3"/><rect x="120" y="71" width="2" height="3"/><rect x="135" y="71" width="2" height="3"/>
-          </g>
-          <g class="bunny">
-            <rect x="125" y="60" width="2" height="4" fill="#f3e8c6"/><rect x="129" y="60" width="2" height="4" fill="#f3e8c6"/>
-            <rect x="124" y="64" width="8" height="3" fill="#f3e8c6"/><rect x="123" y="67" width="10" height="2" fill="#e57865"/>
-          </g>
-          <g class="hook-ripple">
-            <rect x="151" y="80" width="3" height="1" fill="#f3e8c6"/>
-            <rect x="150" y="82" width="5" height="1" fill="#f3e8c6" opacity=".6"/>
-          </g>
-        </svg>
+        <SproutScene />
       </div>
 
       <section id="notes" class="notes">
@@ -374,27 +315,9 @@ useHead({
 .enter-arrow { transition: transform .2s; }
 
 .scene { line-height: 0; }
-.bg-svg { width: 100%; height: clamp(180px, 28vw, 280px); image-rendering: pixelated; display: block; }
-.scene.entering .bg-svg { animation: forest-zoom 800ms steps(8) forwards; transform-origin: 47% 70%; }
+.scene.entering { animation: forest-zoom 800ms steps(8) forwards; transform-origin: 47% 70%; }
 @keyframes forest-zoom { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.4); opacity: .2; } }
-
-.cloud-a { animation: cloud-drift 22s steps(20) infinite; }
-.cloud-b { animation: cloud-drift 28s steps(20) infinite -8s; }
-.cloud-c { animation: cloud-drift 18s steps(20) infinite -4s; }
-@keyframes cloud-drift { 0% { transform: translateX(0); } 100% { transform: translateX(40px); } }
-.canopy-left { animation: sway-left 3s steps(2) infinite; }
-.canopy-right { animation: sway-right 3.4s steps(2) infinite -1.2s; }
-@keyframes sway-left { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
-@keyframes sway-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-1px); } }
-.ripples-a { animation: ripple-a 2.4s steps(4) infinite; }
-.ripples-b { animation: ripple-b 3.2s steps(4) infinite -1.1s; }
-@keyframes ripple-a { 0% { transform: translateX(0); } 100% { transform: translateX(8px); } }
-@keyframes ripple-b { 0% { transform: translateX(0); } 100% { transform: translateX(-6px); } }
-.hook-ripple { animation: hook-pulse 1.6s steps(3) infinite; transform-origin: 152px 81px; }
-@keyframes hook-pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: .6; } 100% { transform: scale(1); opacity: 1; } }
-.bunny { animation: bunny-breathe 2.8s steps(2) infinite; }
-@keyframes bunny-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
-@media (prefers-reduced-motion: reduce) { .cloud-a, .cloud-b, .cloud-c, .canopy-left, .canopy-right, .ripples-a, .ripples-b, .hook-ripple, .bunny { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scene.entering { animation: none; } }
 
 .notes { background: #fffbf2; padding: 3rem 2rem; border-top: 3px solid #1f3329; }
 .notes h2 { font-family: 'Pixelify Sans', sans-serif; text-align: center; font-size: 1.5rem; margin: 0 0 2rem; font-weight: 600; }
